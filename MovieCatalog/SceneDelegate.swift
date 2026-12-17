@@ -21,7 +21,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         if isUserLoggedIn() {
             showMainScreen()
         } else {
-            showLoginScrene()
+            showLoginScreen()
         }
     }
     func isUserLoggedIn() -> Bool {
@@ -32,7 +32,7 @@ class SceneDelegate: UIResponder, UIWindowSceneDelegate {
         let navigationController = UINavigationController(rootViewController: tabBarVC)
         window?.rootViewController = navigationController
     }
-    func showLoginScrene() {
+    func showLoginScreen() {
         let loginVC = LoginViewController()
         let navigationController = UINavigationController(rootViewController: loginVC)
         window?.rootViewController = navigationController
