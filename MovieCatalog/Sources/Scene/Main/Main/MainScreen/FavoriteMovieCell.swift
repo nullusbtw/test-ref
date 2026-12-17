@@ -9,6 +9,8 @@ import UIKit
 
 final class FavoriteMovieCell: UICollectionViewCell {
 
+    private static let deleteButtonSize: CGFloat = 24
+
     var onDelete: (() -> Void)?
 
     private lazy var posterImageView: UIImageView = {
@@ -26,7 +28,7 @@ final class FavoriteMovieCell: UICollectionViewCell {
         button.translatesAutoresizingMaskIntoConstraints = false
         button.setImage(UIImage(systemName: "xmark.circle.fill"), for: .normal)
         button.tintColor = .lightGray
-        button.layer.cornerRadius = 12
+        button.layer.cornerRadius = Self.deleteButtonSize / 2
         button.addTarget(self, action: #selector(deleteButtonTapped), for: .touchUpInside)
         return button
     }()
@@ -52,8 +54,8 @@ final class FavoriteMovieCell: UICollectionViewCell {
 
             deleteButton.topAnchor.constraint(equalTo: contentView.topAnchor, constant: 8),
             deleteButton.trailingAnchor.constraint(equalTo: contentView.trailingAnchor, constant: -8),
-            deleteButton.widthAnchor.constraint(equalToConstant: 24),
-            deleteButton.heightAnchor.constraint(equalToConstant: 24)
+            deleteButton.widthAnchor.constraint(equalToConstant: Self.deleteButtonSize),
+            deleteButton.heightAnchor.constraint(equalToConstant: Self.deleteButtonSize)
         ])
     }
 
