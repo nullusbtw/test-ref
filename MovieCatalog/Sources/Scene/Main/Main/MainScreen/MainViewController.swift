@@ -11,6 +11,8 @@ import KeychainSwift
 
 final class MainViewController: UIViewController {
 
+    static let galleryRowHeight: CGFloat = 160
+
     var promotedMovie: Movie?
     var favoriteMovies: [Movie] = []
     var allMovies: [Movie] = []
@@ -242,7 +244,7 @@ extension MainViewController {
     }
 
     func updateTableViewHeight() {
-        let rowHeight: CGFloat = 160
+        let rowHeight = Self.galleryRowHeight
         let tableViewHeight = CGFloat(allMovies.count) * rowHeight
         galleryTableViewHeightConstraint?.constant = tableViewHeight
     }
