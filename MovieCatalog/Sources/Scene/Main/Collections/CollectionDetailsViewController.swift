@@ -29,7 +29,7 @@ final class CollectionDetailsViewController: UIViewController {
         view.backgroundColor = .mainBackground
         title = collection.name
 
-        // Заглушка пока не сделаю mainScreen
+        // Временная заглушка: список фильмов коллекции ещё не реализован
         let label = UILabel()
         label.translatesAutoresizingMaskIntoConstraints = false
         label.text = "Детали коллекции: \(collection.name)"
