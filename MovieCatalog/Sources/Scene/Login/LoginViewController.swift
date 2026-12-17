@@ -11,6 +11,8 @@ import KeychainSwift
 
 final class LoginViewController: UIViewController {
 
+    private static let loadingIndicatorTag = 999
+
     private let keyChain = KeychainSwift()
 
     init () {
@@ -117,11 +119,11 @@ final class LoginViewController: UIViewController {
             activityIndicator.center = view.center
             activityIndicator.color = .mainOrange
             activityIndicator.startAnimating()
-            activityIndicator.tag = 999
+            activityIndicator.tag = Self.loadingIndicatorTag
             view.addSubview(activityIndicator)
             loginButton.isEnabled = false
         } else {
-            if let indicator = view.viewWithTag(999) as? UIActivityIndicatorView {
+            if let indicator = view.viewWithTag(Self.loadingIndicatorTag) as? UIActivityIndicatorView {
                 indicator.stopAnimating()
                 indicator.removeFromSuperview()
             }
