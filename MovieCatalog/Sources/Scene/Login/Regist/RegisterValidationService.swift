@@ -19,25 +19,34 @@ final class RegisterValidationService {
         inputData: RegistrationInputData,
         onError: (String) -> Void
     ) -> RegistrationData? {
-
-        guard let userName = inputData.userName?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !userName.isEmpty else {
-            onError("Введите логин")
+        guard let userName = requiredTrimmed(inputData.userName, error: "Введите логин", onError: onError),
+              let name = requiredTrimmed(inputData.name, error: "Введите имя", onError: onError),
+              let email = requiredTrimmed(inputData.email, error: "Введите email", onError: onError),
+              let password = validatedPassword(inputData, onError: onError),
+              let birthDate = validatedBirthDate(inputData.birthDateString, onError: onError),
+              let gender = selectedGender(inputData, onError: onError) else {
             return nil
         }
 
-        guard let name = inputData.name?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !name.isEmpty else {
-            onError("Введите имя")
+        return RegistrationData(
+            userName: userName,
+            name: name,
+            email: email,
+            password: password,
+            birthDate: birthDate,
+            gender: gender
+        )
+    }
+
+    private func requiredTrimmed(_ value: String?, error: String, onError: (String) -> Void) -> String? {
+        guard let trimmed = value?.trimmingCharacters(in: .whitespacesAndNewlines), !trimmed.isEmpty else {
+            onError(error)
             return nil
         }
+        return trimmed
+    }
 
-        guard let email = inputData.email?.trimmingCharacters(in: .whitespacesAndNewlines),
-              !email.isEmpty else {
-            onError("Введите email")
-            return nil
-        }
-
+    private func validatedPassword(_ inputData: RegistrationInputData, onError: (String) -> Void) -> String? {
         guard let password = inputData.password, !password.isEmpty,
               let repeatPassword = inputData.repeatPassword, !repeatPassword.isEmpty else {
             onError("Введите пароль")
@@ -49,8 +58,11 @@ final class RegisterValidationService {
             return nil
         }
 
-        guard let birthDateString = inputData.birthDateString,
-              !birthDateString.isEmpty else {
+        return password
+    }
+
+    private func validatedBirthDate(_ birthDateString: String?, onError: (String) -> Void) -> String? {
+        guard let birthDateString = birthDateString, !birthDateString.isEmpty else {
             onError("Введите дату рождения")
             return nil
         }
@@ -64,25 +76,17 @@ final class RegisterValidationService {
 
         let isoFormatter = ISO8601DateFormatter()
         isoFormatter.formatOptions = [.withInternetDateTime, .withFractionalSeconds]
-        let birthDateFormatted = isoFormatter.string(from: birthDate)
+        return isoFormatter.string(from: birthDate)
+    }
 
-        let gender: Int
+    private func selectedGender(_ inputData: RegistrationInputData, onError: (String) -> Void) -> Int? {
         if inputData.isMaleSelected {
-            gender = 0
-        } else if inputData.isFemaleSelected {
-            gender = 1
-        } else {
-            onError("Выберите пол")
-            return nil
+            return 0
         }
-
-        return RegistrationData(
-            userName: userName,
-            name: name,
-            email: email,
-            password: password,
-            birthDate: birthDateFormatted,
-            gender: gender
-        )
+        if inputData.isFemaleSelected {
+            return 1
+        }
+        onError("Выберите пол")
+        return nil
     }
 }
